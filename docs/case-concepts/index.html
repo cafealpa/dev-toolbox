@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case Converter · Dev Toolbox</title>
+  <link rel="stylesheet" href="workbench.css">
+  <script defer src="workbench.bundle.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand"><b aria-hidden="true">›_</b> Dev Toolbox</div>
+    <nav aria-label="Tool selection" id="tools">
+      <a href="#case" data-tool="case"><span aria-hidden="true">Aa</span>Case Converter</a>
+      <a href="#url" data-tool="url"><span aria-hidden="true">%</span>URL Codec</a>
+      <a href="#base64" data-tool="base64"><span aria-hidden="true">64</span>Base64 Codec</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro"><h1 id="title">Case Converter</h1><p id="hint">Convert one identifier per line. Blank lines are preserved.</p></div>
+    <div class="options">
+      <span class="control-label" id="mode-label">Output format</span>
+      <div id="modes" role="group" aria-labelledby="mode-label"></div>
+      <select id="compact-mode" aria-labelledby="mode-label"></select>
+    </div>
+    <div class="editors">
+      <section aria-labelledby="source-label">
+        <header><h2 id="source-label">Source input</h2><button id="paste">Paste</button></header>
+        <div id="source" class="editor"></div>
+        <div class="metrics"><span id="source-count"></span><span>Editable</span></div>
+      </section>
+      <section aria-labelledby="output-label">
+        <header><h2 id="output-label">Result output</h2><button id="copy">Copy result</button></header>
+        <div id="result" class="editor"></div>
+        <div class="metrics"><span id="result-count"></span><span>Read only</span></div>
+      </section>
+    </div>
+    <p id="feedback" role="status"></p>
+  </main>
+  <footer><span class="local"><i></i> Local processing</span><span>UTF-8</span></footer>
+</body>
+</html>
