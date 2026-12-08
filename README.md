@@ -4,6 +4,12 @@ Dev Toolbox는 43개 개발 도구를 여러 탭에서 사용하는 브라우저
 
 ## 시작하기
 
+### 릴리스 ZIP으로 바로 실행
+
+[최신 릴리스](https://github.com/cafealpa/dev-toolbox/releases/latest)의 Assets에서 `dev-toolbox-<버전>.zip`을 내려받아 압축을 모두 푼다. Windows에서는 `DevToolbox.exe`를 더블클릭하면 기본 브라우저가 열린다. 실행 창을 닫으면 종료된다. macOS·Linux에서는 Python 3으로 압축을 푼 폴더에서 `python3 -m http.server 8765 --bind 127.0.0.1 --directory web`을 실행하고 [로컬 작업공간](http://127.0.0.1:8765/)을 연다. 압축을 푼 뒤에는 오프라인에서도 사용할 수 있다.
+
+### 소스로 개발 서버 실행
+
 Node.js 24와 npm 11을 권장한다. 패키지의 Node.js 지원 범위는 22.12 이상인 22.x 또는 24 이상이다. macOS, Windows, Linux의 터미널에서 `package.json`이 있는 `dev-toolbox` 디렉터리로 이동해 실행한다.
 
 ```sh
