@@ -71,7 +71,7 @@ npm run preview
 
 `check`는 strict TypeScript와 Svelte 진단을 실행한다. Vitest는 문자열 변환의 정상·오류·유니코드·왕복 사례와 저장소 회귀를 검사한다. `build`는 설치형 PWA를 `dist/`에 생성한다. `preview`로 로컬에서 설치와 오프라인 동작을 점검할 수 있다.
 
-다운로드용 파일은 `npm run build:portable`로 빌드한다. 생성된 `dist-portable/DevToolbox.html`을 브라우저에서 직접 연다. ZIP을 만들 때는 Windows PowerShell에서 `.\scripts\release\package.ps1 -OutputZip ..\dev-toolbox-0.1.1.zip`을 실행한다.
+다운로드용 파일은 `npm run build:portable`로 빌드한다. 생성된 `dist-portable/DevToolbox.html`을 브라우저에서 직접 연다. ZIP을 만들 때는 Windows PowerShell에서 `.\scripts\release\package.ps1 -OutputZip ..\dev-toolbox-0.1.2.zip`을 실행한다.
 
 ```sh
 npx playwright install chromium
