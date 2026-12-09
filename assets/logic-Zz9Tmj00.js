@@ -1,0 +1,1 @@
+function e(e){return JSON.parse(e),`Valid JSON`}export{e as run};

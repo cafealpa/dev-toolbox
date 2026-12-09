@@ -1,0 +1,1 @@
+import{t as e}from"./random-KfxvqYap.js";var t=`0123456789ABCDEFGHJKMNPQRSTVWXYZ`;function n(e=Date.now()){let n=BigInt(e);for(let e of crypto.getRandomValues(new Uint8Array(10)))n=n*256n+BigInt(e);let r=``;for(let e=0;e<26;e++)r=t[Number(n&31n)]+r,n>>=5n;return r}function r(t,r){return e(r.count,()=>n())}export{r as run};

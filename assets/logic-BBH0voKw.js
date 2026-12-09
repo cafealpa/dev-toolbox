@@ -1,0 +1,1 @@
+import{n as e,t}from"./random-KfxvqYap.js";import{t as n}from"./integer-DREWuQIN.js";function r(r,i){let a=[...new Set(i.alphabet)];if(!a.length)throw Error(`Enter at least one character in the alphabet.`);let o=n(i.length,`Length`,1,4096);return t(i.count,()=>Array.from({length:o},()=>a[e(a.length)]).join(``))}export{r as run};

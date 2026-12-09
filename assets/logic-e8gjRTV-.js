@@ -1,0 +1,1 @@
+import{r as e}from"./bytes-C5kNgAhb.js";async function t(t,n){let r=await crypto.subtle.digest(n.algorithm,new TextEncoder().encode(t));return e(new Uint8Array(r))}export{t as run};

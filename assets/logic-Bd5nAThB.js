@@ -1,0 +1,1 @@
+import{r as e}from"./bytes-C5kNgAhb.js";async function t(t,n){if(!n.key)throw Error(`Enter a secret key.`);let r=new TextEncoder,i=await crypto.subtle.importKey(`raw`,r.encode(n.key),{name:`HMAC`,hash:n.algorithm},!1,[`sign`]),a=await crypto.subtle.sign(`HMAC`,i,r.encode(t));return e(new Uint8Array(a))}export{t as run};

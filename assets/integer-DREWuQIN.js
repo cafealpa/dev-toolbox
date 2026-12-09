@@ -1,0 +1,1 @@
+function e(e,t,n,r){let i=Number(e);if(!e.trim()||!Number.isSafeInteger(i)||i<n||i>r)throw Error(t+` must be a whole number from `+n+` to `+r+`.`);return i}export{e as t};

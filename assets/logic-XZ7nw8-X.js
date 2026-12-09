@@ -1,0 +1,1 @@
+function e(e,t){if(t.mode!==`Unescape`)return JSON.stringify(e).slice(1,-1);try{return JSON.parse(`"`+e+`"`)}catch{throw Error(`Enter valid JSON string contents without surrounding quotes.`)}}export{e as run};

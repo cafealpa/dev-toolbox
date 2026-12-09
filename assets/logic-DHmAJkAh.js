@@ -1,0 +1,1 @@
+import{t as e}from"./index.esm-BhvvFi7B.js";function t(t,n){let r=e.PlainDateTime.from(n.local,{overflow:`reject`}),i=n.dst===`Earlier`?`earlier`:n.dst===`Later`?`later`:`reject`;return r.toZonedDateTime(n.from.trim(),{disambiguation:i}).withTimeZone(n.to.trim()).toString({smallestUnit:`second`})}export{t as run};

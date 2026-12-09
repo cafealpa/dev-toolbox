@@ -1,0 +1,1 @@
+import{t as e}from"./lines-DHWj7sAH.js";function t(t,n){let{lines:r,separator:i,terminated:a}=e(t),o=new Set;return r.filter(e=>{let t=e;return n.comparison===`Ignore case`&&(t=e.toLowerCase()),n.comparison===`Trim whitespace`&&(t=e.trim()),!o.has(t)&&(o.add(t),!0)}).join(i)+(a?i:``)}export{t as run};

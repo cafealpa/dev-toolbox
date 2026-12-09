@@ -1,0 +1,1 @@
+import{t as e}from"./index.esm-BhvvFi7B.js";import{t}from"./integer-DREWuQIN.js";function n(n,r){let i=e.PlainDate.from(r.start,{overflow:`reject`});if(r.operation===`Difference in days`){let t=e.PlainDate.from(r.end,{overflow:`reject`});return String(i.until(t,{largestUnit:`days`}).days)+` days`}return i.add({days:t(r.days,`Days`,-1e6,1e6)}).toString()}export{n as run};

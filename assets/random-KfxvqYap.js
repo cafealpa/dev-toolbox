@@ -1,0 +1,2 @@
+import{t as e}from"./integer-DREWuQIN.js";function t(e){let t=4294967296,n=t-t%e,r=new Uint32Array(1);do crypto.getRandomValues(r);while(r[0]>=n);return r[0]%e}function n(t,n){return Array.from({length:e(t,`Count`,1,100)},n).join(`
+`)}export{t as n,n as t};
