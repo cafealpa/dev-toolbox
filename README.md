@@ -4,9 +4,13 @@ Dev Toolbox는 43개 개발 도구를 여러 탭에서 사용하는 브라우저
 
 ## 시작하기
 
-### 릴리스 ZIP으로 바로 실행
+### 브라우저에서 열거나 앱으로 설치
 
-[최신 릴리스](https://github.com/cafealpa/dev-toolbox/releases/latest)의 Assets에서 `dev-toolbox-<버전>.zip`을 내려받아 압축을 모두 푼다. Windows에서는 `DevToolbox.exe`를 더블클릭하면 기본 브라우저가 열린다. 실행 창을 닫으면 종료된다. macOS·Linux에서는 Python 3으로 압축을 푼 폴더에서 `python3 -m http.server 8765 --bind 127.0.0.1 --directory web`을 실행하고 [로컬 작업공간](http://127.0.0.1:8765/)을 연다. 압축을 푼 뒤에는 오프라인에서도 사용할 수 있다.
+[Dev Toolbox 열기](https://cafealpa.github.io/dev-toolbox/). 처음에는 인터넷에 연결한 상태로 열어 앱과 43개 도구를 브라우저에 저장한다. Chrome·Edge에서는 주소창이나 브라우저 메뉴의 앱 설치 기능을 사용한다. 하단에 **Offline ready**가 표시되면 인터넷을 끊고 설치한 앱 아이콘으로 다시 열 수 있다.
+
+### ZIP을 내려받아 오프라인에서 실행
+
+[최신 릴리스](https://github.com/cafealpa/dev-toolbox/releases/latest)에서 실행용 ZIP을 내려받아 압축을 풀고 **DevToolbox.html**을 브라우저로 연다. 앱, 도구, 글꼴이 HTML에 포함되어 있어서 처음부터 오프라인으로 사용할 수 있다. 로컬 파일의 작업 저장 방식은 브라우저에 따라 다르다. 중요한 결과는 복사하거나 파일로 내려받는다.
 
 ### 소스로 개발 서버 실행
 
@@ -65,7 +69,9 @@ npm run build
 npm run preview
 ```
 
-`check`는 strict TypeScript와 Svelte 진단을 실행한다. Vitest는 문자열 변환의 정상·오류·유니코드·왕복 사례와 저장소 회귀를 검사한다. `build`는 `dist/`를 생성하고 `preview`는 빌드 결과를 로컬 HTTP로 제공한다. 모듈과 클립보드 API를 사용할 수 있도록 localhost 또는 HTTPS로 연다.
+`check`는 strict TypeScript와 Svelte 진단을 실행한다. Vitest는 문자열 변환의 정상·오류·유니코드·왕복 사례와 저장소 회귀를 검사한다. `build`는 설치형 PWA를 `dist/`에 생성한다. `preview`로 로컬에서 설치와 오프라인 동작을 점검할 수 있다.
+
+다운로드용 파일은 `npm run build:portable`로 빌드한다. 생성된 `dist-portable/DevToolbox.html`을 브라우저에서 직접 연다. ZIP을 만들 때는 Windows PowerShell에서 `.\scripts\release\package.ps1 -OutputZip ..\dev-toolbox-0.1.1.zip`을 실행한다.
 
 ```sh
 npx playwright install chromium
@@ -119,6 +125,7 @@ Svelte 5와 TypeScript 기반의 모듈형 SPA이며 Vite로 빌드한다. 스�
 ## 정적 배포와 보안 정책
 
 1. `npm run build` 후 `dist/`의 내용을 정적 호스팅 디렉터리에 배포한다. Vite의 상대 경로 설정으로 하위 경로에서도 리소스를 불러온다.
+   공개 PWA는 GitHub Pages의 `gh-pages` 브랜치에서 제공한다. 서비스 워커는 설치할 때 이 빌드의 HTML, 도구 번들, Worker, 글꼴과 아이콘을 캐시한다. 업데이트는 이전 버전의 앱 창과 탭을 모두 닫고 다시 열면 적용된다.
 2. 빌드 시 HTML의 CSP 메타 태그와 `dist/_headers`가 생성된다. `_headers` 규칙을 지원하는 호스팅에서는 해당 파일도 함께 배포한다. Nginx·Apache 등에서는 파일에 생성된 값을 실제 HTTP 응답 헤더로 설정한다. `frame-ancestors`는 HTTP 헤더에 적용해야 한다.
 3. 배포 후 HTML 응답의 `Content-Security-Policy`, `Referrer-Policy`, `X-Content-Type-Options`를 확인한다. 로컬 미리보기는 HTML 메타 정책을 사용하며 호스팅 서비스가 제공할 헤더는 배포 환경에서 확인한다.
 
@@ -128,4 +135,4 @@ Svelte 5와 TypeScript 기반의 모듈형 SPA이며 Vite로 빌드한다. 스�
 
 ## 향후 확장
 
-JSON·파일·이미지처럼 연산량이 큰 도구에는 측정 결과에 따라 Web Worker를 도입할 수 있다. 독립된 변환 함수는 향후 Utility Pipeline에서 재사용할 수 있다. PWA 오프라인 지원을 추가할 때는 초기 리소스, 지연 번들, 버전 갱신을 함께 고려해 Service Worker 캐시 전략을 설계한다.
+JSON·파일·이미지처럼 연산량이 큰 도구에는 측정 결과에 따라 Web Worker를 도입할 수 있다. 독립된 변환 함수는 향후 Utility Pipeline에서 재사용할 수 있다.

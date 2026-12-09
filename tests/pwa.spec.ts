@@ -1,0 +1,52 @@
+import { expect, test } from '@playwright/test'
+import { openFromTabBar } from './open-tool'
+
+test.use({ serviceWorkers: 'allow' })
+
+test('설치용 매니페스트가 앱의 시작 주소와 실제 크기의 아이콘을 제공한다', async ({ page, request }) => {
+  await page.goto('/')
+  const manifestURL = await page.locator('link[rel="manifest"]').evaluate(link => (link as HTMLLinkElement).href)
+  const response = await request.get(manifestURL)
+  expect(response.ok()).toBe(true)
+  const manifest = await response.json()
+  expect(manifest.name).toBe('Dev Toolbox')
+  expect(manifest.display).toBe('standalone')
+  const startURL = new URL(manifest.start_url, manifestURL)
+  const scope = new URL(manifest.scope, manifestURL)
+  expect(startURL.origin).toBe(new URL(page.url()).origin)
+  expect(startURL.href.startsWith(scope.href)).toBe(true)
+  for (const size of [192, 512]) {
+    const icon = manifest.icons.find((item: { sizes: string }) => item.sizes.split(' ').includes(`${size}x${size}`))
+    expect(icon).toBeDefined()
+    const iconResponse = await request.get(new URL(icon.src, manifestURL).href)
+    expect(iconResponse.ok()).toBe(true)
+    const png = await iconResponse.body()
+    expect(png.subarray(0, 8)).toEqual(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([size, size])
+  }
+})
+
+test('첫 방문 후 오프라인에서 다시 열고 처음 사용하는 도구와 정규식 Worker를 실행한다', async ({ page, context }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'Case Converter', exact: true })).toBeVisible()
+  await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller?.state), { timeout: 15_000 }).toBe('activated')
+  await expect(page.getByText('Offline ready', { exact: true })).toBeVisible()
+  const scope = await page.evaluate(async () => (await navigator.serviceWorker.ready).scope)
+  await page.close()
+  await context.setOffline(true)
+  const offline = await context.newPage()
+  const response = await offline.goto(scope)
+  expect(response?.fromServiceWorker()).toBe(true)
+  await expect(offline.getByRole('heading', { name: 'Case Converter', exact: true })).toBeVisible()
+  await openFromTabBar(offline, 'JSON Formatter')
+  await offline.getByRole('textbox', { name: 'Source input' }).fill('{"offline":42}')
+  await offline.getByRole('button', { name: 'Format JSON', exact: true }).click()
+  await expect(offline.getByTestId('utility-result')).toContainText('"offline": 42')
+  await openFromTabBar(offline, 'Regex Tester')
+  await offline.getByRole('textbox', { name: 'Source input' }).fill('item107')
+  await offline.getByLabel('Pattern', { exact: true }).fill('item(\\d+)')
+  await offline.getByRole('button', { name: 'Test pattern' }).click()
+  const output = offline.getByTestId('utility-result')
+  await expect(output).toContainText('item107')
+  expect(JSON.parse((await output.textContent())!).matches).toEqual([{ offset: 0, match: 'item107', captures: ['107'] }])
+})

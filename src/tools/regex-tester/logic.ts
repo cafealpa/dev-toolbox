@@ -1,5 +1,7 @@
+import MatchWorker from './match.worker.ts?worker'
+
 export function run(input: string, options: Record<string, string>): Promise<string> {
-  const worker = new Worker(new URL('./match.worker.ts', import.meta.url), { type: 'module' })
+  const worker = new MatchWorker()
   return new Promise<string>((resolve, reject) => {
     const timer = setTimeout(() => {
       worker.terminate()
